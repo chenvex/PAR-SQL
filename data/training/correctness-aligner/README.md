@@ -1,17 +1,5 @@
-# Constraint Aligner SFT Warmup Data Placeholder
+# PAR-T training data for the Constraint Aligner
 
-Obtain the training files from the project team. Place the correctness-aligner SFT warmup parquet files here:
+Place the two Parquet files for supervised warmup in this directory. Use `train.parquet` for training and `dev.parquet` for validation.
 
-```text
-train.parquet
-dev.parquet
-```
-
-Source paths in the training data:
-
-```text
-correctness-aligner-training-dataset/train.parquet
-correctness-aligner-training-dataset/dev.parquet
-```
-
-These files are for supervised warmup of the Constraint Aligner.
+See the [data setup guide](../../../SETUP.md#training-and-benchmark-data) for the source paths and the [training guide](../../../par_sql/training/) for launch commands.

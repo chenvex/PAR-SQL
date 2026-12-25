@@ -1,3 +1,5 @@
+# TPC-H 3G data for PAR evaluation
+
 Place TPC-H 3G raw data here.
 
 Expected files:

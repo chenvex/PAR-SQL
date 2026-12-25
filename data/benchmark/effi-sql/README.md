@@ -1,4 +1,4 @@
-# Effi-SQL Benchmark
+# Effi-SQL benchmark for PAR
 
 This directory contains the PostgreSQL Effi-SQL benchmark files used by the default evaluation command.
 
@@ -7,10 +7,9 @@ eff-sql-pg.jsonl
 eff-sql-pg-with-difficulty-level.jsonl
 ```
 
-The HuggingFace dataset provides the benchmark as:
+The [Hugging Face release](https://huggingface.co/datasets/birdsql/Effi-SQL) uses a slightly different filename.
 
 ```text
-https://huggingface.co/datasets/birdsql/Effi-SQL
 effi-sql-pg.jsonl
 ```
 

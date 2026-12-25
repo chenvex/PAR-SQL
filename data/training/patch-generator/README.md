@@ -1,15 +1,5 @@
-# Patch Generator Training Data Placeholder
+# PAR-T training data for the Patch Generator
 
-Obtain the training files from the project team. Place the patch-generator training parquet files here:
+Place the two Parquet files for supervised fine-tuning in this directory. Use `train.parquet` for training and `dev.parquet` for validation.
 
-```text
-train.parquet
-dev.parquet
-```
-
-Source paths in the training data:
-
-```text
-patch-generator-training-dataset/train.parquet
-patch-generator-training-dataset/dev.parquet
-```
+See the [data setup guide](../../../SETUP.md#training-and-benchmark-data) for the source paths and the [training guide](../../../par_sql/training/) for launch commands.

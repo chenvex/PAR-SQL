@@ -1,4 +1,4 @@
-# PAR-SQL setup and usage
+# PAR setup and usage
 
 Run the commands below from the repository root. The training scripts use verl. Evaluation uses PostgreSQL in Docker.
 
@@ -175,7 +175,8 @@ docker compose -f docker/compose/tpch.yml up -d tpch_postgresql_3g
 ```
 
 ## Training
-Training is based on verl.
+
+PAR-T uses verl. See the [training guide](par_sql/training/) for additional GRPO settings.
 
 Run Patch Generator SFT:
 

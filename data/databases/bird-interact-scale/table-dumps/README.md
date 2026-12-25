@@ -1,3 +1,5 @@
+# BIRD-Interact data for PAR evaluation
+
 Place the local PostgreSQL scale BIRD-Interact table dumps here.
 
 Expected subdirectories:

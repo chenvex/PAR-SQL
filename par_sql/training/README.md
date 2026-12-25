@@ -1,6 +1,6 @@
-# Model Training Code
+# Training PAR-T
 
-This directory contains the model-training entry points used by PAR-SQL.
+PAR-T uses supervised fine-tuning (SFT) for the Patch Generator. The Constraint Aligner starts with SFT warmup and continues with GRPO. Run the commands below from the repository root after [setting up the environment](../../SETUP.md#installation).
 
 ```text
 par_sql/training/
@@ -10,9 +10,9 @@ par_sql/training/
     └── run_grpo.sh
 ```
 
-GRPO uses the standard verl entry point, `verl.trainer.main_ppo`, with the PAR-SQL reward script passed through `custom_reward_function.path`.
+GRPO uses the standard verl entry point, `verl.trainer.main_ppo`, with the PAR reward script passed through `custom_reward_function.path`.
 
-Top-level wrappers from the repository root:
+## Training scripts
 
 ```bash
 bash scripts/run_train_sft.sh
@@ -28,7 +28,9 @@ data/training/correctness-aligner/train.parquet       # Constraint Aligner SFT w
 data/training/correctness-aligner/dev.parquet         # Constraint Aligner SFT warmup dev split
 ```
 
-Override paths on a training machine with environment variables:
+## Constraint Aligner warmup
+
+Set the model and data paths for the warmup run.
 
 ```bash
 TRAIN_DATA=data/training/correctness-aligner/train.parquet \
@@ -38,7 +40,9 @@ OUTPUT_DIR=checkpoints/correctness-aligner-sft \
 bash scripts/run_train_sft.sh
 ```
 
-The correctness-aligner parquet files are Constraint Aligner SFT warmup data.
+## GRPO training
+
+Set `MODEL_PATH` to the model checkpoint and supply the GRPO training and validation splits.
 
 ```bash
 TRAIN_DATA=/path/to/train.parquet \
