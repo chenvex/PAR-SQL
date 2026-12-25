@@ -1,13 +1,6 @@
-# Diff-SQL
+# PAR-SQL setup and usage
 
-Diff-SQL is the code release for SQL efficiency optimization. The finalized training datasets and Effi-SQL benchmark file are released on HuggingFace:
-
-```text
-Training data: https://huggingface.co/datasets/birdsql/Diff-SQL
-Benchmark:     https://huggingface.co/datasets/birdsql/Effi-SQL
-```
-
-This repository is organized for the benchmark-scale setting used in the paper: scale BIRD-Interact PostgreSQL databases, TPC-H PostgreSQL 3G, patch-style/end-to-end SQL evaluation, and verl-based SFT/GRPO training.
+Run the commands below from the repository root. The training scripts use verl. Evaluation uses PostgreSQL in Docker.
 
 ## Repository Layout
 
@@ -15,13 +8,13 @@ This repository is organized for the benchmark-scale setting used in the paper: 
 .
 ├── data/
 │   ├── benchmark/effi-sql/         # Effi-SQL benchmark files
-│   ├── training/                   # HuggingFace training data placeholders
+│   ├── training/                   # Training data placeholders
 │   │   ├── patch-generator/
 │   │   └── correctness-aligner/
 │   └── databases/                  # local DB asset placeholders
 │       ├── bird-interact-scale/
 │       └── tpch-3g/
-├── diff_sql/
+├── par_sql/
 │   ├── evaluation/                 # PostgreSQL evaluator
 │   └── training/                   # verl SFT / GRPO launch code
 ├── docker/
@@ -36,9 +29,9 @@ This repository is organized for the benchmark-scale setting used in the paper: 
 └── README.md
 ```
 
-## HuggingFace Assets
+## Training and benchmark data
 
-The Diff-SQL training dataset is released at `birdsql/Diff-SQL`:
+Obtain the training files from the project team. The examples below assume this directory layout under `/path/to/training-data`.
 
 ```text
 patch-generator-training-dataset/
@@ -49,7 +42,7 @@ correctness-aligner-training-dataset/
   dev.parquet
 ```
 
-The Effi-SQL benchmark is released at `birdsql/Effi-SQL`:
+The Effi-SQL benchmark is released at [birdsql/Effi-SQL](https://huggingface.co/datasets/birdsql/Effi-SQL):
 
 ```text
 effi-sql-pg.jsonl
@@ -68,10 +61,10 @@ data/benchmark/effi-sql/effi-sql-pg.jsonl
 Example:
 
 ```bash
-ln -s /path/to/Diff-SQL/patch-generator-training-dataset/train.parquet data/training/patch-generator/train.parquet
-ln -s /path/to/Diff-SQL/patch-generator-training-dataset/dev.parquet data/training/patch-generator/dev.parquet
-ln -s /path/to/Diff-SQL/correctness-aligner-training-dataset/train.parquet data/training/correctness-aligner/train.parquet
-ln -s /path/to/Diff-SQL/correctness-aligner-training-dataset/dev.parquet data/training/correctness-aligner/dev.parquet
+ln -s /path/to/training-data/patch-generator-training-dataset/train.parquet data/training/patch-generator/train.parquet
+ln -s /path/to/training-data/patch-generator-training-dataset/dev.parquet data/training/patch-generator/dev.parquet
+ln -s /path/to/training-data/correctness-aligner-training-dataset/train.parquet data/training/correctness-aligner/train.parquet
+ln -s /path/to/training-data/correctness-aligner-training-dataset/dev.parquet data/training/correctness-aligner/dev.parquet
 ln -s /path/to/Effi-SQL/effi-sql-pg.jsonl data/benchmark/effi-sql/effi-sql-pg.jsonl
 ```
 
@@ -190,7 +183,7 @@ Run Patch Generator SFT:
 bash scripts/run_train_sft.sh
 ```
 
-Run correctness Aligner SFT warmup:
+Run Constraint Aligner SFT warmup:
 
 ```bash
 TRAIN_DATA=data/training/correctness-aligner/train.parquet \
@@ -200,4 +193,4 @@ OUTPUT_DIR=checkpoints/correctness-aligner-sft \
 bash scripts/run_train_sft.sh
 ```
 
-The HuggingFace `correctness-aligner-training-dataset` files are Correctness Aligner SFT warmup data.
+The `correctness-aligner-training-dataset` files are Constraint Aligner SFT warmup data.

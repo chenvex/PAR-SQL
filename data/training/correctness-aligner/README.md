@@ -1,23 +1,17 @@
-# Correctness Aligner SFT Warmup Data Placeholder
+# Constraint Aligner SFT Warmup Data Placeholder
 
-Download the Diff-SQL HuggingFace dataset:
-
-```text
-https://huggingface.co/datasets/birdsql/Diff-SQL
-```
-
-Place the correctness-aligner SFT warmup parquet files here:
+Obtain the training files from the project team. Place the correctness-aligner SFT warmup parquet files here:
 
 ```text
 train.parquet
 dev.parquet
 ```
 
-Source path in the HuggingFace dataset:
+Source paths in the training data:
 
 ```text
 correctness-aligner-training-dataset/train.parquet
 correctness-aligner-training-dataset/dev.parquet
 ```
 
-These files are for supervised warmup of the Correctness Aligner.
+These files are for supervised warmup of the Constraint Aligner.

@@ -50,7 +50,7 @@ run_eval_for_dialect() {
   local output_dir="/workspace/outputs/${d}"
 
 	  case "${d}" in
-	    postgres|postgresql) script="/workspace/diff_sql/evaluation/eval_postgresql_execution.py" ;;
+	    postgres|postgresql) script="/workspace/par_sql/evaluation/eval_postgresql_execution.py" ;;
 	    *)
 	      echo "[eval] Unsupported dialect in runner: ${d}"
 	      return 1

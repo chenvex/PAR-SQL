@@ -1,4 +1,4 @@
-project: diff_sql
+project: par_sql
 
 paths:
   eval_input_dir: data/benchmark/effi-sql

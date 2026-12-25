@@ -28,8 +28,8 @@ python -m torch.distributed.run \
     model.lora_alpha=128 \
     model.target_modules=all-linear \
     trainer.default_local_dir="${OUTPUT_DIR}" \
-    trainer.project_name=diff_sql_sft \
-    trainer.experiment_name="${MODEL_NAME}_diff_sql_sft" \
+    trainer.project_name=par_sql_sft \
+    trainer.experiment_name="${MODEL_NAME}_par_sql_sft" \
     trainer.total_epochs=4 \
     trainer.logger=['console','tensorboard'] \
     optim.lr=5e-5 \

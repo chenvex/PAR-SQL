@@ -1,19 +1,13 @@
 # Patch Generator Training Data Placeholder
 
-Download the Diff-SQL HuggingFace dataset:
-
-```text
-https://huggingface.co/datasets/birdsql/Diff-SQL
-```
-
-Place the patch-generator training parquet files here:
+Obtain the training files from the project team. Place the patch-generator training parquet files here:
 
 ```text
 train.parquet
 dev.parquet
 ```
 
-Source path in the HuggingFace dataset:
+Source paths in the training data:
 
 ```text
 patch-generator-training-dataset/train.parquet
